@@ -1,0 +1,976 @@
+  <!DOCTYPE html>
+  <html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bonfire Archive — Souls-like Wiki</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg-void: #070709;
+        --bg-surface: #0e0e12;
+        --bg-card: #131319;
+        --bg-card-hover: #181820;
+        --text-primary: #ece8df;
+        --text-secondary: #a5a095;
+        --text-muted: #6e6a62;
+        --ember: #e06d2b;
+        --ember-glow: rgba(224, 109, 43, 0.35);
+        --gold: #c8a252;
+        --border-subtle: rgba(236, 232, 223, 0.1);
+        --border-ember: rgba(224, 109, 43, 0.55);
+        --radius: 14px;
+        --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg-void);
+        color: var(--text-primary);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 50% 0%, rgba(224, 109, 43, 0.11) 0%, transparent 52%),
+          radial-gradient(circle at 85% 25%, rgba(200, 162, 82, 0.05) 0%, transparent 45%),
+          var(--bg-void);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* Навигация */
+      .nav-bar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        background: rgba(7, 7, 9, 0.78);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .nav-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0.85rem 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .brand-link {
+        font-family: 'Cinzel', serif;
+        font-weight: 700;
+        font-size: 1.05rem;
+        letter-spacing: 0.14em;
+        color: var(--text-primary);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: color var(--transition);
+      }
+
+      .brand-link:hover {
+        color: var(--ember);
+      }
+
+      .ember-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--ember);
+        box-shadow: 0 0 12px var(--ember), 0 0 24px var(--ember-glow);
+        animation: pulseEmber 2.6s ease-in-out infinite;
+      }
+
+      @keyframes pulseEmber {
+        0%, 100% { transform: scale(1); opacity: 0.85; }
+        50% { transform: scale(1.3); opacity: 1; }
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem 0.9rem;
+        flex-wrap: wrap;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.82rem;
+        letter-spacing: 0.04em;
+        padding: 0.3rem 0.45rem;
+        border-radius: 6px;
+        transition: color var(--transition), background var(--transition);
+      }
+
+      .nav-links a:hover {
+        color: var(--text-primary);
+        background: rgba(224, 109, 43, 0.12);
+      }
+
+      /* Главный раздел */
+      .hero {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 5.5rem 1.5rem 3.5rem;
+        text-align: center;
+        position: relative;
+      }
+
+      .hero-eyebrow {
+        font-size: 0.78rem;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 1rem;
+      }
+
+      .hero h1 {
+        font-family: 'Cinzel', serif;
+        font-size: clamp(2.6rem, 7vw, 4.75rem);
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        line-height: 1.1;
+        color: var(--text-primary);
+        text-shadow: 0 0 38px rgba(224, 109, 43, 0.24);
+        margin-bottom: 1.25rem;
+      }
+
+      .hero-subtitle {
+        max-width: 640px;
+        margin: 0 auto 2.25rem;
+        color: var(--text-secondary);
+        font-size: clamp(0.98rem, 2vw, 1.12rem);
+      }
+
+      .hero-cta {
+        display: inline-block;
+        text-decoration: none;
+        font-family: 'Cinzel', serif;
+        font-size: 0.88rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-primary);
+        padding: 0.9rem 1.8rem;
+        border: 1px solid var(--border-ember);
+        border-radius: 999px;
+        background: rgba(224, 109, 43, 0.09);
+        box-shadow: 0 0 24px rgba(224, 109, 43, 0.14);
+        transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
+      }
+
+      .hero-cta:hover {
+        transform: translateY(-2px);
+        background: rgba(224, 109, 43, 0.2);
+        border-color: var(--ember);
+        box-shadow: 0 0 32px var(--ember-glow);
+      }
+
+      /* Секция каталога */
+      .archive-section {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 6rem;
+      }
+
+      .section-header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 2.25rem;
+        padding-bottom: 0.9rem;
+        border-bottom: 1px solid var(--border-subtle);
+        flex-wrap: wrap;
+      }
+
+      .section-header h2 {
+        font-family: 'Cinzel', serif;
+        font-size: clamp(1.4rem, 3vw, 1.9rem);
+        letter-spacing: 0.08em;
+        font-weight: 700;
+      }
+
+      .section-header span {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+
+      /* Сетка карточек */
+      .games-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.6rem;
+      }
+
+      @media (max-width: 960px) {
+        .games-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 620px) {
+        .games-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding-top: 4rem;
+        }
+      }
+
+      /* CSS Scroll-Reveal на view() / animation-timeline */
+      @keyframes revealCard {
+        from {
+          opacity: 0;
+          transform: translateY(28px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes revealImage {
+        from {
+          opacity: 0.15;
+          transform: scale(1.07);
+          filter: saturate(0.4) brightness(0.65);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+          filter: saturate(0.95) brightness(0.92);
+        }
+      }
+
+      .game-card-wrap {
+        position: relative;
+        border-radius: var(--radius);
+      }
+
+      @supports (animation-timeline: view()) {
+        .game-card-wrap {
+          animation: revealCard linear both;
+          animation-timeline: view();
+          animation-range: entry 4% entry 34%;
+        }
+
+        .card-media img {
+          animation: revealImage linear both;
+          animation-timeline: view();
+          animation-range: entry 6% entry 40%;
+        }
+      }
+
+      .card-trigger {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        cursor: pointer;
+        background: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition), background var(--transition);
+      }
+
+      .card-trigger:hover,
+      .card-trigger:focus-visible {
+        transform: translateY(-6px);
+        background: var(--bg-card-hover);
+        border-color: var(--border-ember);
+        box-shadow:
+          0 14px 34px rgba(0, 0, 0, 0.65),
+          0 0 24px rgba(224, 109, 43, 0.22),
+          inset 0 0 0 1px rgba(224, 109, 43, 0.22);
+        outline: none;
+      }
+
+      .card-media {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        background: #09090c;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+      }
+
+      .card-trigger:hover .card-media img {
+        transform: scale(1.06);
+        filter: saturate(1.1) brightness(1);
+      }
+
+      .card-media::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(19, 19, 25, 0.85) 0%, transparent 55%);
+        pointer-events: none;
+      }
+
+      .card-body {
+        padding: 1.25rem 1.3rem 1.35rem;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        gap: 0.75rem;
+      }
+
+      .card-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .card-title {
+        font-family: 'Cinzel', serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: var(--text-primary);
+      }
+
+      .card-year {
+        font-size: 0.78rem;
+        color: var(--gold);
+        letter-spacing: 0.08em;
+      }
+
+      .meta-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.42rem;
+        font-size: 0.88rem;
+        color: var(--text-secondary);
+      }
+
+      .meta-list strong {
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+
+      .card-footer-hint {
+        margin-top: auto;
+        padding-top: 0.75rem;
+        border-top: 1px solid rgba(236, 232, 223, 0.06);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.8rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ember);
+        transition: color var(--transition), transform var(--transition);
+      }
+
+      .card-trigger:hover .card-footer-hint {
+        color: #f38849;
+      }
+
+      .card-arrow {
+        transition: transform var(--transition);
+      }
+
+      .card-trigger:hover .card-arrow {
+        transform: translateX(4px);
+      }
+
+      /* Модальные окна на чистом CSS (:target) */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: rgba(4, 4, 6, 0.82);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.25rem;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+      }
+
+      .modal-backdrop:target {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .modal-dismiss-overlay {
+        position: absolute;
+        inset: 0;
+        cursor: default;
+      }
+
+      .modal-dialog {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 680px;
+        max-height: 88vh;
+        overflow-y: auto;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-ember);
+        border-radius: 16px;
+        padding: 1.75rem;
+        box-shadow:
+          0 24px 64px rgba(0, 0, 0, 0.85),
+          0 0 36px rgba(224, 109, 43, 0.2);
+        transform: translateY(18px) scale(0.97);
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .modal-backdrop:target .modal-dialog {
+        transform: translateY(0) scale(1);
+      }
+
+      .modal-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-bottom: 1rem;
+        margin-bottom: 1.25rem;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .modal-kicker {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--gold);
+        margin-bottom: 0.25rem;
+      }
+
+      .modal-title {
+        font-family: 'Cinzel', serif;
+        font-size: clamp(1.45rem, 3.2vw, 1.9rem);
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .modal-close {
+        text-decoration: none;
+        color: var(--text-secondary);
+        font-size: 1.5rem;
+        line-height: 1;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        border: 1px solid var(--border-subtle);
+        background: rgba(255, 255, 255, 0.02);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: color var(--transition), border-color var(--transition), background var(--transition);
+      }
+
+      .modal-close:hover {
+        color: var(--text-primary);
+        border-color: var(--border-ember);
+        background: rgba(224, 109, 43, 0.16);
+      }
+
+      .modal-sections {
+        display: grid;
+        gap: 1.1rem;
+      }
+
+      .modal-block {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(236, 232, 223, 0.07);
+        border-radius: 10px;
+        padding: 0.95rem 1.1rem;
+      }
+
+      .modal-block h3 {
+        font-family: 'Cinzel', serif;
+        font-size: 0.92rem;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--ember);
+        margin-bottom: 0.4rem;
+      }
+
+      .modal-block p {
+        font-size: 0.93rem;
+        color: var(--text-secondary);
+      }
+
+      .modal-footer {
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border-subtle);
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .modal-btn-close {
+        text-decoration: none;
+        font-size: 0.85rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-primary);
+        padding: 0.65rem 1.25rem;
+        border-radius: 8px;
+        border: 1px solid var(--border-subtle);
+        background: rgba(236, 232, 223, 0.05);
+        transition: border-color var(--transition), background var(--transition);
+      }
+
+      .modal-btn-close:hover {
+        border-color: var(--border-ember);
+        background: rgba(224, 109, 43, 0.18);
+      }
+
+      /* Футер */
+      .footer {
+        border-top: 1px solid var(--border-subtle);
+        padding: 2rem 1.25rem;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.84rem;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .game-card-wrap,
+        .card-media img,
+        .ember-dot {
+          animation: none !important;
+        }
+        .card-trigger,
+        .card-media img,
+        .modal-backdrop,
+        .modal-dialog {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav-bar" aria-label="Быстрая навигация по разделам">
+      <div class="nav-inner">
+        <a href="#top" class="brand-link">
+          <span class="ember-dot" aria-hidden="true"></span>
+          Bonfire Archive
+        </a>
+        <ul class="nav-links">
+          <li><a href="#archive">Игры</a></li>
+          <li><a href="#card-dark-souls">Dark Souls</a></li>
+          <li><a href="#card-bloodborne">Bloodborne</a></li>
+          <li><a href="#card-sekiro">Sekiro</a></li>
+          <li><a href="#card-elden-ring">Elden Ring</a></li>
+          <li><a href="#card-lies-of-p">Lies of P</a></li>
+          <li><a href="#card-hollow-knight">Hollow Knight</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <header id="top" class="hero">
+      <p class="hero-eyebrow">Хроники пепла, крови и выдержки</p>
+      <h1>Bonfire Archive</h1>
+      <p class="hero-subtitle">
+        Минималистичный путеводитель по ключевым представителям жанра souls-like.
+        Выберите костёр, чтобы открыть досье мира, боссов, уровня сложности и советов для старта.
+      </p>
+      <a href="#archive" class="hero-cta">Перейти к архиву</a>
+    </header>
+
+    <main id="archive" class="archive-section">
+      <div class="section-header">
+        <h2>Хроники жанра</h2>
+        <span>Нажмите на карточку для подробного разбора</span>
+      </div>
+
+      <div class="games-grid">
+        <!-- 1. Dark Souls -->
+        <article id="card-dark-souls" class="game-card-wrap">
+          <a href="#modal-dark-souls" class="card-trigger" aria-label="Подробнее о Dark Souls">
+            <div class="card-media">
+              <img src="dark-souls.webp" alt="Dark Souls — мрачная крепость и пламя костра" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">Dark Souls</h3>
+                <span class="card-year">2011</span>
+              </div>
+              <ul class="meta-list">
+                <li><strong>Сеттинг:</strong> угасающее тёмное фэнтези Лордрана</li>
+                <li><strong>Темп боя:</strong> размеренный, тактический, с упором на тайминги</li>
+                <li><strong>Механика:</strong> костры, эстус, потеря душ при смерти и возврат</li>
+              </ul>
+              <div class="card-footer-hint">
+                <span>Открыть досье</span>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- 2. Bloodborne -->
+        <article id="card-bloodborne" class="game-card-wrap">
+          <a href="#modal-bloodborne" class="card-trigger" aria-label="Подробнее о Bloodborne">
+            <div class="card-media">
+              <img src="bloodborne.webp" alt="Bloodborne — готические улицы Ярнама в лунном свете" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">Bloodborne</h3>
+                <span class="card-year">2015</span>
+              </div>
+              <ul class="meta-list">
+                <li><strong>Сеттинг:</strong> викторианская готика и космический ужас Ярнама</li>
+                <li><strong>Темп боя:</strong> стремительный, агрессивный, без пассивной защиты щитом</li>
+                <li><strong>Механика:</strong> восполнение здоровья контратакой и парирование выстрелом</li>
+              </ul>
+              <div class="card-footer-hint">
+                <span>Открыть досье</span>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- 3. Sekiro -->
+        <article id="card-sekiro" class="game-card-wrap">
+          <a href="#modal-sekiro" class="card-trigger" aria-label="Подробнее о Sekiro: Shadows Die Twice">
+            <div class="card-media">
+              <img src="sekiro.webp" alt="Sekiro — феодальная Япония и клинок воина" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">Sekiro</h3>
+                <span class="card-year">2019</span>
+              </div>
+              <ul class="meta-list">
+                <li><strong>Сеттинг:</strong> мистическая Япония эпохи Сэнгоку</li>
+                <li><strong>Темп боя:</strong> сверхдинамичная дуэль клинков и ритма</li>
+                <li><strong>Механика:</strong> шкала концентрации, точные отклонения и протез синоби</li>
+              </ul>
+              <div class="card-footer-hint">
+                <span>Открыть досье</span>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- 4. Elden Ring -->
+        <article id="card-elden-ring" class="game-card-wrap">
+          <a href="#modal-elden-ring" class="card-trigger" aria-label="Подробнее об Elden Ring">
+            <div class="card-media">
+              <img src="elden-ring.webp" alt="Elden Ring — Древо Эрд над Междуземьем" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">Elden Ring</h3>
+                <span class="card-year">2022</span>
+              </div>
+              <ul class="meta-list">
+                <li><strong>Сеттинг:</strong> масштабное тёмное эпос-фэнтези Междуземья</li>
+                <li><strong>Темп боя:</strong> гибкий, от тяжёлых ударов до магии и верхового боя</li>
+                <li><strong>Механика:</strong> открытый мир, прах духов, прыжковые атаки и свобода маршрута</li>
+              </ul>
+              <div class="card-footer-hint">
+                <span>Открыть досье</span>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- 5. Lies of P -->
+        <article id="card-lies-of-p" class="game-card-wrap">
+          <a href="#modal-lies-of-p" class="card-trigger" aria-label="Подробнее о Lies of P">
+            <div class="card-media">
+              <img src="lies-of-p.webp" alt="Lies of P — туманный город Крат в эпоху Прекрасной эпохи" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">Lies of P</h3>
+                <span class="card-year">2023</span>
+              </div>
+              <ul class="meta-list">
+                <li><strong>Сеттинг:</strong> мрачная Прекрасная эпоха города Крат с марионетками</li>
+                <li><strong>Темп боя:</strong> собранный, плотный, сочетающий увороты и идеальный блок</li>
+                <li><strong>Механика:</strong> сборка оружия из рукояти и лезвия, легион-рука и ложь</li>
+              </ul>
+              <div class="card-footer-hint">
+                <span>Открыть досье</span>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- 6. Hollow Knight -->
+        <article id="card-hollow-knight" class="game-card-wrap">
+          <a href="#modal-hollow-knight" class="card-trigger" aria-label="Подробнее о Hollow Knight">
+            <div class="card-media">
+              <img src="hollow-knight.webp" alt="Hollow Knight — подземное королевство Халлоунест" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3 class="card-title">Hollow Knight</h3>
+                <span class="card-year">2017</span>
+              </div>
+              <ul class="meta-list">
+                <li><strong>Сеттинг:</strong> меланхоличное подземное королевство насекомых Халлоунест</li>
+                <li><strong>Темп боя:</strong> точный 2D-платформинг и быстрые воздушные выпады</li>
+                <li><strong>Механика:</strong> метроидвания, амулеты, души на заклинания и лечение</li>
+              </ul>
+              <div class="card-footer-hint">
+                <span>Открыть досье</span>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+        </article>
+      </div>
+    </main>
+
+    <!-- Модальное окно 1: Dark Souls -->
+    <div id="modal-dark-souls" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="title-dark-souls">
+      <a href="#card-dark-souls" class="modal-dismiss-overlay" aria-label="Закрыть окно"></a>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <p class="modal-kicker">Досье архива • 2011</p>
+            <h2 id="title-dark-souls" class="modal-title">Dark Souls</h2>
+          </div>
+          <a href="#card-dark-souls" class="modal-close" aria-label="Закрыть">×</a>
+        </div>
+        <div class="modal-sections">
+          <div class="modal-block">
+            <h3>Особенности мира</h3>
+            <p>Плотно связанный вертикальный мир Лордрана со множеством коротких путей, немой историей через описания предметов и ощущением хрупкой цивилизации на краю гибели.</p>
+          </div>
+          <div class="modal-block">
+            <h3>Боссы</h3>
+            <p>Знаковые дуэли и испытание внимательности: Орнштейн и Смоуг, Арториас из Бездны, Гвин и Сиф. Каждый босс требует чтения замахов и контроля выносливости.</p>
+          </div>
+          <div class="modal-block">
+            <h3>Сложность</h3>
+            <p>Высокая за счёт строгости правил и редких точек сохранения. Наказывает за спешку и жадные серии ударов, но остаётся честной при изучении паттернов.</p>
+          </div>
+          <div class="modal-block">
+            <h3>Советы новичку</h3>
+            <p>Не тратьте характеристики впустую — вкладывайтесь в живучесть и выносливость, следите за весом экипировки (избегайте тяжёлого перегруза) и всегда обыскивайте углы на предмет срезок.</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <a href="#card-dark-souls" class="modal-btn-close">Вернуться к архиву</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно 2: Bloodborne -->
+    <div id="modal-bloodborne" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="title-bloodborne">
+      <a href="#card-bloodborne" class="modal-dismiss-overlay" aria-label="Закрыть окно"></a>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <p class="modal-kicker">Досье архива • 2015</p>
+            <h2 id="title-bloodborne" class="modal-title">Bloodborne</h2>
+          </div>
+          <a href="#card-bloodborne" class="modal-close" aria-label="Закрыть">×</a>
+        </div>
+        <div class="modal-sections">
+          <div class="modal-block">
+            <h3>Особенности мира</h3>
+            <p>Мрачный город Ярнам, охваченный ночной охотой на чудовищ, который по мере продвижения сдвигает акценты от готического ужаса к тайнам Великих и безумия.</p>
+          </div>
+          <div class="modal-block">
+            <h3>Боссы</h3>
+            <p>Динамичные и эмоциональные схватки — от Гаскойна и Викарии Амелии до Людвига, Марии из Астральной часовой башни и Сироты Коса.</p>
+          </div>
+          <div class="modal-block">
+            <h3>Сложность</h3>
+            <p>Выше среднего из-за высокой скорости врагов и необходимости играть смелее. Пассивная оборона здесь работает хуже, чем давление и уход в сторону.</p>
+          </div>
+          <div class="modal-block">
+            <h3>Советы новичку</h3>
+            <p>Освойте контратаку в течение первых секунд после получения урона, тренируйте выстрел в момент начала атаки врага для «Внутреннего удара» и не забывайте фармить расходуемые флаконы крови.</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <a href="#card-bloodborne" class="modal-btn-close">Вернуться к архиву</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно 3: Sekiro -->
+    <div id="modal-sekiro" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="title-sekiro">
+      <a href="#card-sekiro" class="modal-dismiss-overlay" aria-label="Закрыть окно"></a>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <p class="modal-kicker">Досье архива • 2019</p>
+            <h2 id="title-sekiro" class="modal-title">Sekiro</h2>
+          </div>
+          <a href="#card-sekiro" class="modal-close" aria-label="Закрыть">×</a>
+        </div>
+        <div class="modal-sections">
+          <div class="modal-block">
+            <h3>Особенности мира</h3>
+            <p>Заснеженные замки, горные храмы и туманные долины Асина, где историческая драма переплетается с бессмертием, разложением и древними обрядами.</p>
+          </div>
+          <div class="modal-block">
+            <h3>Боссы</h3>
+            <p>Образцовые дуэли на мечах: Гэнитиро Асина, Филин, Иссин Асина и Демон Ненависти. Победа часто приходит через слом стойки, а не обнуление полоски здоровья.</p>
+          </div>
+          <div class="modal-block">
+            <h3>Сложность</h3>
+            <p>Очень высокая на старте, поскольку нельзя «перекачаться» по характеристикам или призвать союзников — решают реакция, ритм и понимание механик.</p>
+          </div>
+          <div class="modal-block">
+            <h3>Советы новичку</h3>
+            <p>Не спамьте блок — нажимайте его в ритм ударам противника, освойте «Микири» против колющих выпадов и используйте вертикальность крюка для бесшумной зачистки.</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <a href="#card-sekiro" class="modal-btn-close">Вернуться к архиву</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно 4: Elden Ring -->
+    <div id="modal-elden-ring" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="title-elden-ring">
+      <a href="#card-elden-ring" class="modal-dismiss-overlay" aria-label="Закрыть окно"></a>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <p class="modal-kicker">Досье архива • 2022</p>
+            <h2 id="title-elden-ring" class="modal-title">Elden Ring</h2>
+          </div>
+          <a href="#card-elden-ring" class="modal-close" aria-label="Закрыть">×</a>
+        </div>
+        <div class="modal-sections">
+          <div class="modal-block">
+            <h3>Особенности мира</h3>
+            <p>Огромный открытый мир Междуземья с золотым сиянием Древа Эрд, скрытыми подземельями, подземными городами и плотными сюжетными замками наследия.</p>
+          </div>
+          <div class="modal-block">
+            <h3>Боссы</h3>
+            <p>От ранних стражей полей и Маргита до Годфри, Мога, Малении и финальных испытаний — множество разноплановых боссов со сложными задержками атак.</p>
+          </div>
+          <div class="modal-block">
+            <h3>Сложность</h3>
+            <p>Гибкая: без дополнительных инструментов боссы способны бросить серьёзный вызов, но исследование мира, прокачка оружия и прах духов позволяют подобрать комфортный уровень.</p>
+          </div>
+          <div class="modal-block">
+            <h3>Советы новичку</h3>
+            <p>Если упёрлись в босса — отправляйтесь исследовать южные земли и катакомбы, повышайте живучесть до 40 и не пренебрегайте улучшением оружия кузнечными камнями.</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <a href="#card-elden-ring" class="modal-btn-close">Вернуться к архиву</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно 5: Lies of P -->
+    <div id="modal-lies-of-p" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="title-lies-of-p">
+      <a href="#card-lies-of-p" class="modal-dismiss-overlay" aria-label="Закрыть окно"></a>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <p class="modal-kicker">Досье архива • 2023</p>
+            <h2 id="title-lies-of-p" class="modal-title">Lies of P</h2>
+          </div>
+          <a href="#card-lies-of-p" class="modal-close" aria-label="Закрыть">×</a>
+        </div>
+        <div class="modal-sections">
+          <div class="modal-block">
+            <h3>Особенности мира</h3>
+            <p>Атмосферный город Крат, охваченный безумием марионеток и загадочной болезнью, с тёмным переосмыслением сказки о Пиноккио и моральным выбором.</p>
+          </div>
+          <div class="modal-block">
+            <h3>Боссы</h3>
+            <p>Запоминающиеся схватки с механическими и мутировавшими противниками: Король Марионеток, Виктор, Лаксасия и Безымянная марионетка.</p>
+          </div>
+          <div class="modal-block">
+            <h3>Сложность</h3>
+            <p>Высокая, особенно на поздних этапах. Требует уверенного владения идеальным блоком, своевременной заточки лезвия и грамотного подбора амулетов.</p>
+          </div>
+          <div class="modal-block">
+            <h3>Советы новичку</h3>
+            <p>Сочетайте увороты и идеальный блок вместо упора на что-то одно, экспериментируйте с комбинациями клинков и рукоятей и следите за прочностью лезвия в бою.</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <a href="#card-lies-of-p" class="modal-btn-close">Вернуться к архиву</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно 6: Hollow Knight -->
+    <div id="modal-hollow-knight" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="title-hollow-knight">
+      <a href="#card-hollow-knight" class="modal-dismiss-overlay" aria-label="Закрыть окно"></a>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <p class="modal-kicker">Досье архива • 2017</p>
+            <h2 id="title-hollow-knight" class="modal-title">Hollow Knight</h2>
+          </div>
+          <a href="#card-hollow-knight" class="modal-close" aria-label="Закрыть">×</a>
+        </div>
+        <div class="modal-sections">
+          <div class="modal-block">
+            <h3>Особенности мира</h3>
+            <p>Обширное ручное 2D-королевство Халлоунест — от тихого Забытого перепутья и Города слёз до Древнего котлована — с сильной меланхоличной атмосферой и музыкой.</p>
+          </div>
+          <div class="modal-block">
+            <h3>Боссы</h3>
+            <p>Отточенные поединки на реакции и позиционировании: Хорнет, Лорды Богомолов, Полый Рыцарь, Гримм и испытания Пантеонов в дополнении.</p>
+          </div>
+          <div class="modal-block">
+            <h3>Сложность</h3>
+            <p>От умеренной в начале до хардкорной в опциональных испытаниях и аренах. Ошибки в прыжках и позиционировании ощущаются мгновенно.</p>
+          </div>
+          <div class="modal-block">
+            <h3>Советы новичку</h3>
+            <p>Как можно скорее купите карту и компас у Корнифера, используйте удар гвоздём вниз для отскока от шипов и врагов и берегите «Душу» для экстренного лечения.</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <a href="#card-hollow-knight" class="modal-btn-close">Вернуться к архиву</a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      Bonfire Archive • Одностраничный справочник по играм жанра souls-like
+    </footer>
+  </body>
+  </html>
